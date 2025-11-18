@@ -68,3 +68,4 @@ public class PosterManagerTest {
         String[] expected = {"Фильм 9", "Фильм 8", "Фильм 7", "Фильм 6", "Фильм 5", "Фильм 4", "Фильм 3"};
         assertArrayEquals(expected, manager.findLast());
     }
+}
