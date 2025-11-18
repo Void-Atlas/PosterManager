@@ -6,20 +6,18 @@ import static org.junit.jupiter.api.Assertions.*;
 public class PosterManagerTest {
 
     @Test
-    public void shouldAddMoviesAndFindAll() {
+    public void shouldAddAndFindAll() {
         PosterManager manager = new PosterManager();
         manager.addMovie("Бладшот");
         manager.addMovie("Вперёд");
         manager.addMovie("Отель Белград");
 
         String[] expected = {"Бладшот", "Вперёд", "Отель Белград"};
-        String[] actual = manager.findAll();
-
-        assertArrayEquals(expected, actual);
+        assertArrayEquals(expected, manager.findAll());
     }
 
     @Test
-    public void shouldReturnLastFiveWhenExactlyFive() {
+    public void shouldReturnLastFiveByDefault() {
         PosterManager manager = new PosterManager();
         manager.addMovie("Фильм 1");
         manager.addMovie("Фильм 2");
@@ -32,24 +30,19 @@ public class PosterManagerTest {
     }
 
     @Test
-    public void shouldReturnLastWhenMoreThanLimit() {
-        PosterManager manager = new PosterManager(3); // Лим 3 <<<<<<<<<<<<<<<<<<
+    public void shouldReturnOnlyLimitWhenMoreAdded() {
+        PosterManager manager = new PosterManager(3);
+        for (int i = 1; i <= 7; i++) {
+            manager.addMovie("Фильм " + i);
+        }
 
-        manager.addMovie("Фильм 1");
-        manager.addMovie("Фильм 2");
-        manager.addMovie("Фильм 3");
-        manager.addMovie("Фильм 4");
-        manager.addMovie("Фильм 5");
-        manager.addMovie("Фильм 6");
-
-        String[] expected = {"Фильм 6", "Фильм 5", "Фильм 4"};
+        String[] expected = {"Фильм 7", "Фильм 6", "Фильм 5"};
         assertArrayEquals(expected, manager.findLast());
     }
 
     @Test
-    public void shouldReturnAllWhenLessThanLimit() {
-        PosterManager manager = new PosterManager(10); // Лим 10 <<<<<<<<<<<<<<<<<
-
+    public void shouldReturnAllInReverseWhenLessThanLimit() {
+        PosterManager manager = new PosterManager(10);
         manager.addMovie("Интерстеллар");
         manager.addMovie("Начало");
 
@@ -58,27 +51,20 @@ public class PosterManagerTest {
     }
 
     @Test
-    public void shouldWorkWithZeroMovies() {
+    public void shouldReturnEmptyArraysWhenNoMovies() {
         PosterManager manager = new PosterManager();
 
-        String[] all = manager.findAll();
-        String[] last = manager.findLast();
-
-        assertEquals(0, all.length);
-        assertEquals(0, last.length);
+        assertArrayEquals(new String[]{}, manager.findAll());
+        assertArrayEquals(new String[]{}, manager.findLast());
     }
 
     @Test
-    public void shouldUseDefaultLimit5() {
-        PosterManager manager = new PosterManager();
-
-        for (int i = 1; i <= 8; i++) {
+    public void shouldWorkWithCustomLimit() {
+        PosterManager manager = new PosterManager(7);
+        for (int i = 1; i <= 9; i++) {
             manager.addMovie("Фильм " + i);
         }
 
-        String[] last = manager.findLast();
-        assertEquals(5, last.length);
-        assertEquals("Фильм 8", last[0]);
-        assertEquals("Фильм 4", last[4]);
+        String[] expected = {"Фильм 9", "Фильм 8", "Фильм 7", "Фильм 6", "Фильм 5", "Фильм 4", "Фильм 3"};
+        assertArrayEquals(expected, manager.findLast());
     }
-}
